@@ -1,0 +1,8 @@
+Software de terceros usado en esta página
+
+ONNX Runtime Web 1.31.1 — Copyright (c) Microsoft Corporation — Licencia MIT
+https://github.com/microsoft/onnxruntime
+
+SlimSAM (slimsam-77-uniform), conversión ONNX de Xenova — Licencia Apache 2.0
+https://huggingface.co/Xenova/slimsam-77-uniform
+https://www.apache.org/licenses/LICENSE-2.0
