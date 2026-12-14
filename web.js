@@ -10,10 +10,13 @@ if(TELEFONO)for(const t of $$('.tel'))t.textContent=TELEFONO.replace(/^34/,'').r
 // Comparadores antes / después
 for(const e of $$('.co')){
   const{f,w,s,t}=e.dataset;
-  const im=k=>`<img src="fotos/${f}-${k}-${w}.webp" srcset="fotos/${f}-${k}-720.webp 720w,fotos/${f}-${k}-${w}.webp ${w}w" sizes="${s}" alt="${k=='antes'?'Antes':'Después'}: ${t}">`;
+  const im=k=>`<img loading="lazy" src="fotos/${f}-${k}-${w}.webp" srcset="fotos/${f}-${k}-720.webp 720w,fotos/${f}-${k}-${w}.webp ${w}w" sizes="${s}" alt="${k=='antes'?'Antes':'Después'}: ${t}">`;
   e.innerHTML=im('antes')+im('despues')+`<i><svg class="i"><use href="#dd"/></svg></i><span class="et">Antes</span><span class="et z">Después</span><input type="range" id="r-${f}" min="0" max="100" value="50" aria-label="Comparar antes y después: ${t}">`;
   const n=e.querySelector('input');n.oninput=()=>e.style.setProperty('--x',n.value+'%');
 }
+
+// Fachada o azotea
+for(const b of $$('.ch button'))b.onclick=()=>{for(const o of $$('.ch button')){const a=o==b;o.setAttribute('aria-pressed',a);$('#'+o.dataset.v).hidden=!a}};
 
 // Menú móvil
 const h=$('.ham'),m=$('#menu'),ver=a=>{m.classList.toggle('ab',a);h.setAttribute('aria-expanded',a)};
