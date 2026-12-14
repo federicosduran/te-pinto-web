@@ -33,7 +33,7 @@ for(const b of $$('.vm'))b.onclick=()=>{
 
 // La barra de WhatsApp aparece cuando no hay otro botón a la vista
 const vis=new Set,ob=new IntersectionObserver(l=>{for(const x of l)vis[x.isIntersecting?'add':'delete'](x.target);$('.mv').classList.toggle('no',vis.size>0)});
-ob.observe($('#cta'));ob.observe($('#fo'));
+ob.observe($('#cta'));ob.observe($('#fo'));ob.observe($('.pc .bt'));
 
 // Apartado activo del menú
 const en=[...$$('.menu>a[href^="#"],.sm>a')],zo=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting)for(const a of en)a.classList.toggle('ac',a.hash=='#'+x.target.id)},{rootMargin:'-35% 0px -60% 0px'});
