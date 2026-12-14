@@ -1,11 +1,11 @@
 {
-const TELEFONO='';
+const TELEFONO='34666312111';
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 
 // WhatsApp
 const wa=t=>`https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`;
 for(const a of $$('.wa')){a.href=wa('Hola, Juan Camilo. He visto tu web y quiero pedirte presupuesto.');a.target='_blank';a.rel='noopener'}
-if(TELEFONO)for(const t of $$('.tel'))t.textContent=TELEFONO.replace(/^34/,'').replace(/(\d{3})(?=\d)/g,'$1 ');
+if(TELEFONO)for(const t of $$('.tel')){t.textContent=TELEFONO.replace(/^34/,'').replace(/(\d{3})(?=\d)/g,'$1 ');t.parentNode.setAttribute('aria-label','WhatsApp '+t.textContent)}
 
 // Comparadores antes / después
 for(const e of $$('.co')){
